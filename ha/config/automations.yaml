@@ -674,21 +674,21 @@
 - id: '1790438146726'
   alias: IHC vagthund – hjerteslag
   description: Genstarter Home Assistant, hvis hjerteslaget fra IHC (ressource 8588042)
-    ikke har ændret sig i 15 minutter. Flaget kipper hvert 2:30, så 15 minutter svarer
-    til seks mistede slag.
+    ikke har ændret sig i 6 minutter. Flaget kipper hvert 2:30, så 6 minutter svarer
+    til to mistede slag.
   triggers:
   - trigger: state
     entity_id: binary_sensor.ha_hjerteslag
     to: 'on'
-    for: 00:15:00
+    for: 00:06:00
   - trigger: state
     entity_id: binary_sensor.ha_hjerteslag
     to: 'off'
-    for: 00:15:00
+    for: 00:06:00
   - trigger: state
     entity_id: binary_sensor.ha_hjerteslag
     to: unavailable
-    for: 00:15:00
+    for: 00:06:00
   conditions:
   - condition: template
     value_template: '{% set lt = state_attr(this.entity_id, ''last_triggered'') %}
@@ -697,11 +697,11 @@
   - action: notify.mobile_app_jan_s_s22_via_app
     data:
       title: IHC er tavs
-      message: Intet hjerteslag fra IHC i 15 minutter. Home Assistant genstarter nu.
+      message: Intet hjerteslag fra IHC i 6 minutter. Home Assistant genstarter nu.
   - action: persistent_notification.create
     data:
       title: IHC vagthund
-      message: Intet hjerteslag fra IHC i 15 minutter. Home Assistant genstartes.
+      message: Intet hjerteslag fra IHC i 6 minutter. Home Assistant genstartes.
   - delay:
       seconds: 10
   - action: homeassistant.restart
