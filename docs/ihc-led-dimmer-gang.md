@@ -77,3 +77,9 @@ Controlleren kører `TIB27_162_hoej_55.vis` (gemt af Jan i IHC Visual).
 Gangen: Høj/Dag/Regulering 55 %, Mellem 10 %, Lav/Nat/Nat-nedtoning 5 %
 (Lav rampe 0 ms), Sluk Alt 1 %, minimum 5 %, soft tænd 200 ms.
 Efter hver upload til controlleren skal Home Assistant genstartes.
+
+## Gangen hang på 10 % om dagen — v164/v165, 30-11 og 1-12-2026
+- v164: statuskontrollens grænse for "natlys = slukket" flyttet fra <11/>10 til
+  <6/>5, så Mellem (10 %) ikke regnes som slukket.
+- v165: når stuen slukkes i dagslys (kl. 9 af HA), gjorde blokken ingenting.
+  Nu startes efterløbet (3 min), hvis PIR er i ro, og gangen slukker.
