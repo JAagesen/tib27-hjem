@@ -94,3 +94,10 @@ Efter hver upload til controlleren skal Home Assistant genstartes.
   i stå på lav (5 %), fordi statuskontrollen regnede <6 % som slukket og nulstillede
   efterløbet. Grænserne er nu <5/>4, så 5 % tæller som tændt og efterløbet kører
   videre til sluk. Bygget på v166-dumpet. **v167 skal ikke bruges.**
+
+## Sikkerhedsnet i HA — 1-12-2026
+`automation.gangen_sikkerhedsnet_sluk_nar_der_ikke_er_nogen` (id `gang_sikkerhedsnet_sluk`):
+slukker gangen, når stuen er "Slukket", PIR har været i ro i 10 min, og lyset stadig
+er tændt (tjekker også hvert 5. min). Testet 15:39: gangen slukkede.
+Lavet fordi gangen stadig ikke slukkede efter v168. Den egentlige årsag i IHC-blokken
+er endnu ikke fundet.
