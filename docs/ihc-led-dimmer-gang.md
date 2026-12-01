@@ -90,3 +90,7 @@ Efter hver upload til controlleren skal Home Assistant genstartes.
   slukket natlys, så efterløbet stoppede og lampen blev på 5 %. Nu slukker den fra
   Mellem, når det er lyst eller før nat; kun mørkt + nat trapper ned til lav.
   Forløb om dagen: Høj → (3 min) Mellem → (3 min) sluk.
+- v168 (erstatter v167): forløbet skal være høj → mellem → lav → sluk (Jan). Det gik
+  i stå på lav (5 %), fordi statuskontrollen regnede <6 % som slukket og nulstillede
+  efterløbet. Grænserne er nu <5/>4, så 5 % tæller som tændt og efterløbet kører
+  videre til sluk. Bygget på v166-dumpet. **v167 skal ikke bruges.**
