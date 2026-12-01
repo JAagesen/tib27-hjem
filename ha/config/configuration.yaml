@@ -44,6 +44,26 @@ ihc:
         name: markise_hold_ind
       - id: 8588042
         name: ha_hjerteslag
+      - id: 3994653
+        name: ind_koekken_ph_lamper
+      - id: 942621
+        name: ind_stue_roede_lamper
+      - id: 1018397
+        name: ind_stue_pladespiller
+      - id: 1012509
+        name: ind_stue_standerlampe
+      - id: 1645085
+        name: ind_stue_klaver
+      - id: 3978269
+        name: ind_stue_pige
+      - id: 1237277
+        name: ind_spisekarnap_over_bord
+      - id: 5247773
+        name: ind_spisekarnap_vaeg_mod_soe
+      - id: 5257757
+        name: ind_spisekarnap_morten
+      - id: 4009245
+        name: ind_koekken_led_overskabe
       - id: 7115786
         name: bjorn_hue_slukttaend
       - id: 5527818
