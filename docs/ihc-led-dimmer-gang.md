@@ -83,3 +83,10 @@ Efter hver upload til controlleren skal Home Assistant genstartes.
   <6/>5, så Mellem (10 %) ikke regnes som slukket.
 - v165: når stuen slukkes i dagslys (kl. 9 af HA), gjorde blokken ingenting.
   Nu startes efterløbet (3 min), hvis PIR er i ro, og gangen slukker.
+- v166: dump fra controlleren 1-12. Som v165, men Høj/Dag/Regulering/Manuel/Høj
+  blødt = 50 % (sat i controlleren) og Sluk Alt = 0 %.
+- v167: den egentlige årsag til at gangen hang om dagen. Fra Mellem trappede den
+  ned til Lav (5 %) om dagen ("Dag: trap ned til lav som hidtil"); 5 % regnes som
+  slukket natlys, så efterløbet stoppede og lampen blev på 5 %. Nu slukker den fra
+  Mellem, når det er lyst eller før nat; kun mørkt + nat trapper ned til lav.
+  Forløb om dagen: Høj → (3 min) Mellem → (3 min) sluk.
