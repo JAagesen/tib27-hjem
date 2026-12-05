@@ -27,3 +27,11 @@ Enheder (navn / eget navn / område):
 
 Personer: person.miv bruger device_tracker.mivs_s22. person.jan_bjerre_aagesen bruger
 jan_s_x1, sm_x906b, sealnb215 og jan_s_cell_phone.
+
+## Genopsat 5-12 05:21
+- Ny post 01M926FNDM1RDD22CHZ3HVD5CH er loaded; verify_ssl er slået fra.
+- Enhedsnavne og områder er sat på igen. device_tracker.mivs_s22 hedder "Lenes mobil", står som home og er favorit på forsiden.
+- Sletningen fjernede trackerne fra personerne. person.miv er nu koblet til device_tracker.mivs_s22 igen.
+- jan_s_x1 og sealnb215 findes ikke længere og er ikke sat på igen. Jans person bruger sm_x906b og jan_s_cell_phone.
+- device_tracker.jans_s22 og uptime-sensorerne er ikke kommet igen endnu (ny post: 387 entiteter mod 840 før).
+- Ingen aktive automationer peger på manglende entiteter.
