@@ -37,3 +37,12 @@ jan_s_x1, sm_x906b, sealnb215 og jan_s_cell_phone.
 - Ingen aktive automationer peger på manglende entiteter.
 - Anden SEAL-laptop (slukket 5-12): SEALNB330 (b0:47:e9:db:e5:cf) samt Wi-Fi-kortet "Jan's SEAL Laptop" (a0:29:42:fa:ed:b7). De forventede id'er device_tracker.sealnb330 og device_tracker.jan_s_seal_laptop er sat på Jans person på forhånd. Tjek 7-12, om id'erne passede.
 - 7-12: device_tracker.sealnb330 er dukket op med det forventede id og virker på Jans person (not_home ved tjekket). device_tracker.jan_s_seal_laptop (a0:29:42:fa:ed:b7) er ikke set endnu og bliver stående på personen, hvor den ikke gør skade.
+
+## Network-dashboardet ryddet op, 7-12
+- UniFi-indstillinger sat som før: båndbredde- og oppetidssensorer slået til, og 34 af de 52 gamle bloker-kontakter sat på igen. De sidste 18 MAC-adresser kender UniFi ikke længere.
+- 126 UniFi-entiteter har fået deres gamle entity_id igen ud fra unique_id, så historik og kort virker igen. Personerne er rettet til, så de bruger de gamle id'er (Jan: jans_x1_2, sealnb215, sealnb330, jan_s_seal_laptop).
+- Kortet "Jan-s-S22+": sm_s906b_* er skiftet til jan_s_cell_phone_*. De slåede-fra mobilsensorer er slået til i HA, men står som ukendt, indtil appen sender dem (Companion app → Administrer sensorer).
+- Kortet "Nalles S8 Ultra": sm_x906b_* er skiftet til samsung_tab_s8_*.
+- Kortet "Miv's Arbejds Lenovo": _2-id'erne er skiftet til de normale id'er. De findes først, når laptoppen kommer på nettet.
+- dream_router_port_3/4_power_cycle står som unavailable, fordi portene ikke leverer PoE. dream_router_restart står som unknown, fordi knappen aldrig er trykket. Begge dele er normalt.
+- Backup af dashboardet ligger i browserens localStorage under nøglen netcfg_backup_20261207.
