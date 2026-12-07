@@ -36,3 +36,4 @@ jan_s_x1, sm_x906b, sealnb215 og jan_s_cell_phone.
 - Jans S22 på Wi-Fi hedder nu device_tracker.jan_s_s22 (MAC f0:cd:31:69:c8:cc, 192.168.27.149) og står som home. Den gamle device_tracker.jans_s22 med MAC 40:5e:f6:16:d8:e5 var en tilfældig MAC-adresse og kommer ikke igen.
 - Ingen aktive automationer peger på manglende entiteter.
 - Anden SEAL-laptop (slukket 5-12): SEALNB330 (b0:47:e9:db:e5:cf) samt Wi-Fi-kortet "Jan's SEAL Laptop" (a0:29:42:fa:ed:b7). De forventede id'er device_tracker.sealnb330 og device_tracker.jan_s_seal_laptop er sat på Jans person på forhånd. Tjek 7-12, om id'erne passede.
+- 7-12: device_tracker.sealnb330 er dukket op med det forventede id og virker på Jans person (not_home ved tjekket). device_tracker.jan_s_seal_laptop (a0:29:42:fa:ed:b7) er ikke set endnu og bliver stående på personen, hvor den ikke gør skade.
