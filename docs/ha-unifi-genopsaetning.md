@@ -46,3 +46,8 @@ jan_s_x1, sm_x906b, sealnb215 og jan_s_cell_phone.
 - Kortet "Miv's Arbejds Lenovo": _2-id'erne er skiftet til de normale id'er. De findes først, når laptoppen kommer på nettet.
 - dream_router_port_3/4_power_cycle står som unavailable, fordi portene ikke leverer PoE. dream_router_restart står som unknown, fordi knappen aldrig er trykket. Begge dele er normalt.
 - Backup af dashboardet ligger i browserens localStorage under nøglen netcfg_backup_20261207.
+
+## Laptop LUBLRG9U, 7-12
+- Laptoppen har to netkort: Wi-Fi 84:c5:a6:05:88:8b (device_tracker.laptop_lublrg9u) og kabel/dock 80:6d:97:87:88:23 (device_tracker.lba_le_njan_3). Begge står som "ude", når laptoppen sover.
+- Ny template-hjælper binary_sensor.laptop_lublrg9u "Laptop LUBLRG9U" (connectivity) er on, hvis et af netkortene er hjemme. Lavet i UI'et under Hjælpere, ikke i YAML.
+- De to trackere er skjult. Ingen dashboards, personer eller automationer bruger dem.
