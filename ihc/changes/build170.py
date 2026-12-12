@@ -11,7 +11,8 @@
 2. Hyttehaven ("1.4.02.a. PIR styring"): PIR tændte med "Scenarie tænd" (100 %),
    den samme scene som kontakterne. Nu har PIR sin egen scene,
    "Scenarie tænd PIR (80 %)", på LED-dæmperen i hyttehaven. Kontakterne (Tænd
-   og Kip) bruger fortsat "Scenarie tænd" (100 %). PIR fremkalder kun scenen,
+   og Kip) bruger fortsat "Scenarie tænd", som sættes til 100 % med nyt id
+   (dumpet 12-12 viste 80 % i controlleren). PIR fremkalder kun scenen,
    når lyset er slukket (blokkens eksisterende betingelse), så manuelt tændt
    lys på 100 % ikke dæmpes ned af PIR.
 
@@ -97,7 +98,19 @@ def build(src: str, dst: str) -> None:
     act = element(v.text, HYT_PIR_RECALL)[2]
     assert f'link1="{HYT_SCENE_TAEND}"' in act, act
     v.replace_once(act, act.replace(f'link1="{HYT_SCENE_TAEND}"', f'link1="{scene_id}"'))
-    print(f"hyttehaven: PIR fremkalder nu {scene_id} ({HYT_PIR_LEVEL} %, {HYT_PIR_RAMP} ms); kontakter uændret 100 %")
+    print(f"hyttehaven: PIR fremkalder nu {scene_id} ({HYT_PIR_LEVEL} %, {HYT_PIR_RAMP} ms)")
+
+    # Kontakternes "Scenarie tænd": 100 % med nyt id. Dumpet 12-12 viste 80 % / 0 ms
+    # i controlleren; med samme id ville controlleren beholde de 80 %.
+    t = v.text
+    sd = element(t, HYT_DIMMER_TAEND)[2]
+    link = attr(sd, "link")
+    new = a.next(0x4c)
+    v.replace_once(sd, f'<scene_dimmer id="{new}" name="Scenarie link" dimming_value="100" ramptime_ms="1000" link="{link}"/>')
+    sl = element(v.text, link)[2]
+    v.replace_once(sl, sl.replace(f'link="{HYT_DIMMER_TAEND}"', f'link="{new}"'))
+    print(f"hyttehaven: kontakternes Scenarie tænd {HYT_DIMMER_TAEND} -> {new}: "
+          f"{attr(sd, 'dimming_value')} % -> 100 % (rampe 1000 ms)")
 
     a.commit()
     v.save(dst)
