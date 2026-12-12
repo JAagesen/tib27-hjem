@@ -2,5 +2,6 @@
 
 - Stikket er et IKEA GRILLPLATS (Matter over Thread, firmware 1.4.12). Det er delt fra IKEA Home-appen/DIRIGERA til HA's Matter-integration.
 - Enheden hedder "Julelys" og ligger i området Haven (garden). Vigtigste entiteter: switch.julelys og sensor.julelys_power. Resten hedder stadig grillplats_plug_* (spænding, strøm, Thread osv.).
-- Automationen `julelys_skumring_daggry` (automation.julelys_i_haven_taend_ved_skumring_sluk_ved_daggry) tænder ved solnedgang og slukker ved solopgang. Når HA starter, sætter den stikket efter, om solen er oppe eller nede (sun.sun).
+- Automationen `julelys_skumring_daggry` (automation.julelys_i_haven_taend_ved_skumring_sluk_ved_daggry) følger IHC's skumringsrelæ binary_sensor.faelles_3963482 ("Skumringsrelæ", IHC-id 3963482; on = mørkt). Stikket tænder, når relæet har meldt on i 2 minutter, og slukker, når det har meldt off i 2 minutter. Når HA starter, sættes stikket efter relæet. Er relæet utilgængeligt, bruges solen (sun.sun).
+- I dagene 9.–12.12. skiftede relæet til mørkt omkring kl. 15:54–16:05 og til lyst omkring kl. 07:56–08:24.
 - Forsiden "Hjem": flisen "Julelys i haven" er tilføjet under Lys i huset.
