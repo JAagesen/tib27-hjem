@@ -26,3 +26,4 @@ Soveværelse og Bjørneværelse bruger Hues egne rumgrupper.
 ## Ændringer 13-12-2026
 - Ny sektion "Haven" efter "Lys i huset". Den har Julelys i haven (switch.julelys), Julelys i forhaven (switch.julelys_forhaven) og Hytten og hyttehaven (light.lys_hytten_og_hyttehaven), som er flyttet fra Lys i huset.
 - Området "Garden" er omdøbt til "Haven" (area_id er stadig garden).
+- Daikins udetemperatur (sensor.daikin_stue_outside_temperature) er nu med på Hjem: som mærke "Ude" øverst og som flisen "Ude (Daikin)" under Klima og energi. Den er også lagt i Overviews favoritter, lige efter stuetemperaturen.
