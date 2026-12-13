@@ -5,3 +5,8 @@
 - Automationen `julelys_skumring_daggry` (automation.julelys_i_haven_taend_ved_skumring_sluk_ved_daggry) følger IHC's skumringsrelæ binary_sensor.faelles_3963482 ("Skumringsrelæ", IHC-id 3963482; on = mørkt). Stikket tænder, når relæet har meldt on i 2 minutter, og slukker, når det har meldt off i 2 minutter. Når HA starter, sættes stikket efter relæet. Er relæet utilgængeligt, bruges solen (sun.sun).
 - I dagene 9.–12.12. skiftede relæet til mørkt omkring kl. 15:54–16:05 og til lyst omkring kl. 07:56–08:24.
 - Forsiden "Hjem": flisen "Julelys i haven" er tilføjet under Lys i huset.
+
+## Julelys i forhaven, 13-12-2026
+- Endnu et GRILLPLATS (firmware 1.4.6, opdatering til 1.4.12 tilgængelig). Det er parret i IKEA-appen og delt til HA.
+- Enheden hedder "Julelys i forhaven" og ligger i området Haven. Entiteter: switch.julelys_forhaven og sensor.julelys_forhaven_power. Resten hedder grillplats_plug_*_2.
+- Styres af samme automation, som nu tænder og slukker begge stik (omdøbt til "Julelys i haven og forhaven ..."). Flise "Julelys i forhaven" er tilføjet på forsiden.
