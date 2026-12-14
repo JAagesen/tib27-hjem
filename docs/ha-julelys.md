@@ -10,3 +10,8 @@
 - Endnu et GRILLPLATS (firmware 1.4.6, opdatering til 1.4.12 tilgængelig). Det er parret i IKEA-appen og delt til HA.
 - Enheden hedder "Julelys i forhaven" og ligger i området Haven. Entiteter: switch.julelys_forhaven og sensor.julelys_forhaven_power. Resten hedder grillplats_plug_*_2.
 - Styres af samme automation, som nu tænder og slukker begge stik (omdøbt til "Julelys i haven og forhaven ..."). Flise "Julelys i forhaven" er tilføjet på forsiden.
+
+## Sluk 1 time efter lyst, 14-12-2026
+- Sluk-udløseren kræver nu, at skumringsrelæet har meldt lyst (off) i 1 time i træk, i stedet for 2 min. Melder relæet mørkt igen inden for timen, slukkes der ikke.
+- Ved HA-start slukkes stikkene kun, hvis relæet har været off i mindst 1 time. Ellers bliver de, som de er.
+- Ændringen gælder fra næste morgen. I dag (14-12) var stikkene allerede slukket kl. 07:58 efter den gamle regel.
