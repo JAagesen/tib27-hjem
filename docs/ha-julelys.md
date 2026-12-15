@@ -20,3 +20,7 @@
 - Tredje GRILLPLATS (firmware 1.4.6, opdatering til 1.4.12 tilgængelig). Enheden hedder "Lounge lys" og ligger i området Haven. Entiteter: switch.lounge_lys og sensor.lounge_lys_power.
 - Styres af samme automation, omdøbt til "Haven: julelys og lounge lys – tænd ved skumring, sluk 1 time efter lyst" (id julelys_skumring_daggry).
 - Forsiden: flisen "Lounge lys" ligger i sektionen Haven.
+
+## Lys over dør, 15-12-2026
+- Fjerde GRILLPLATS. Enheden hedder "Lys over dør" (Jan havde navngivet den "Lys over dør plug ") og ligger i området Haven. Entiteter: switch.lys_over_dor og sensor.lys_over_dor_power.
+- Styres af samme automation, nu omdøbt til "Haven: julelys, lounge lys og lys over dør – ...". Flise "Lys over dør" er tilføjet i Haven på forsiden.
