@@ -51,3 +51,9 @@ jan_s_x1, sm_x906b, sealnb215 og jan_s_cell_phone.
 - Laptoppen har to netkort: Wi-Fi 84:c5:a6:05:88:8b (device_tracker.laptop_lublrg9u) og kabel/dock 80:6d:97:87:88:23 (device_tracker.lba_le_njan_3). Begge står som "ude", når laptoppen sover.
 - Ny template-hjælper binary_sensor.laptop_lublrg9u "Laptop LUBLRG9U" (connectivity) er on, hvis et af netkortene er hjemme. Lavet i UI'et under Hjælpere, ikke i YAML.
 - De to trackere er skjult. Ingen dashboards, personer eller automationer bruger dem.
+
+## Jans hjemme/ude følger kun telefonen, 15-12-2026
+- Jan stod som hjemme, selv om hans telefon var ude. Grunden var, at router-trackere (laptops) og Tab S8 (GPS, men ligger hjemme) tæller som hjemme, og router-trackeres "home" vinder over GPS' "not_home".
+- person.jan_bjerre_aagesen bruger nu kun device_tracker.jan_s_cell_phone (appen, GPS) og device_tracker.jan_s_s22 (telefonen på Wi-Fi via UniFi).
+- Fjernet fra personen: sm_x906b (Tab S8), jans_x1_2, sealnb215, sealnb330 og jan_s_seal_laptop. Trackerne findes stadig.
+- Ingen aktive automationer bruger person.jan_bjerre_aagesen eller de fjernede trackere direkte.
