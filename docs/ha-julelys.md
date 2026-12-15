@@ -15,3 +15,8 @@
 - Sluk-udløseren kræver nu, at skumringsrelæet har meldt lyst (off) i 1 time i træk, i stedet for 2 min. Melder relæet mørkt igen inden for timen, slukkes der ikke.
 - Ved HA-start slukkes stikkene kun, hvis relæet har været off i mindst 1 time. Ellers bliver de, som de er.
 - Ændringen gælder fra næste morgen. I dag (14-12) var stikkene allerede slukket kl. 07:58 efter den gamle regel.
+
+## Lounge lys, 15-12-2026
+- Tredje GRILLPLATS (firmware 1.4.6, opdatering til 1.4.12 tilgængelig). Enheden hedder "Lounge lys" og ligger i området Haven. Entiteter: switch.lounge_lys og sensor.lounge_lys_power.
+- Styres af samme automation, omdøbt til "Haven: julelys og lounge lys – tænd ved skumring, sluk 1 time efter lyst" (id julelys_skumring_daggry).
+- Forsiden: flisen "Lounge lys" ligger i sektionen Haven.
