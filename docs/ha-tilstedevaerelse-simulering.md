@@ -21,3 +21,13 @@ Automation `tilstedevaerelse_simulering` (automation.tilstedevaerelse_lad_som_om
 ## Erstatter
 `automation.faelles_nar_ingen_er_hjemme_og_det_er_morkt` ("Tænd lys ved skumring når alle er ude") er slået fra.
 "Home Alone" (Ella alene hjemme) er uændret. Den kører, når Ella er hjemme, og så kører simuleringen ikke.
+
+## Pause, når nogen kommer forbi (16-12-2026)
+- Ny timer-hjælper `timer.tilstedevaerelse_pause` (1 time).
+- Ny automation `tilstedevaerelse_pause`. Når alle er ude, sættes timeren til 1 time ved:
+  - PIR i Entré og gang (binary_sensor.entre_og_gang_3317850) går til on eller off. Timeren genstartes ved hver bevægelse og når PIR går i ro.
+  - et tryk på en stue-tænd-tast (alle binary_sensor.stue_tryk_on_*: gangdør, fælles, søterrasse, klaver og fjernbetjening).
+  - sensor.stue_scenarie_status skifter til TV, Nat eller Fuldt Lys.
+- Simuleringen: når timeren går fra idle til active, genstartes automationen og stopper (lyset bliver, som det er). Start og loop kræver, at timeren er idle. Når timeren slutter (timer.finished), starter simuleringen igen, hvis alle stadig er ude og det er mørkt.
+- Om morgenen slukkes simuleringslamperne kun, hvis timeren er idle, så lys, som de besøgende bruger, ikke slukkes.
+- HA's egne tænd-kommandoer til stuelamper udløser ikke pausen, fordi den kun lytter på fysiske tryk og scenariestatus.
