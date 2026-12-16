@@ -31,3 +31,10 @@ Automation `tilstedevaerelse_simulering` (automation.tilstedevaerelse_lad_som_om
 - Simuleringen: når timeren går fra idle til active, genstartes automationen og stopper (lyset bliver, som det er). Start og loop kræver, at timeren er idle. Når timeren slutter (timer.finished), starter simuleringen igen, hvis alle stadig er ude og det er mørkt.
 - Om morgenen slukkes simuleringslamperne kun, hvis timeren er idle, så lys, som de besøgende bruger, ikke slukkes.
 - HA's egne tænd-kommandoer til stuelamper udløser ikke pausen, fordi den kun lytter på fysiske tryk og scenariestatus.
+
+## Gennemgang og rettelser (16-12-2026)
+1. Person-udløseren reagerede også på attributændringer (GPS-opdateringer fra Ella og telefonerne). Hver opdatering genstartede simuleringen og nulstillede de lange pauser om natten. Nu bruges `to: null`, så kun rigtige statusskift tæller.
+2. Ny udløser `hjem` (en af de tre bliver home): simuleringen stopper straks i stedet for at vente på 5-min-reglen eller loopets næste runde.
+3. Pause-udløserne har `not_from: unavailable/unknown`, så en genstart af HA eller IHC ikke starter en pause af sig selv.
+4. Natten: valget af næste lampe falder tilbage til hele listen, hvis alle allerede er tændte. Ellers ville `random` på en tom liste stoppe automationen.
+Kendt risiko: Lene spores kun via Wi-Fi (UniFi). Hvis hendes telefon falder af nettet, mens Jan og Ella er ude, kan simuleringen starte, mens hun er hjemme. PIR-pausen i gangen dæmper det. Med HA-appen på hendes telefon (GPS) vil det være mere sikkert.
